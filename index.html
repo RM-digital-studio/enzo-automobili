@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Plac Enzoo | Premium Used Cars &amp; Leasing in Skopje</title>
+    <meta name="description" content="Auto Plac Enzoo (Auto Enzoo) Skopje — Verified European vehicles with leasing options, trade-in, and direct imports. Located at Bul. Hristijan Todorovski Karposh 112.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Utility Bar -->
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <div class="utility-info">
+                <span>📍 Bul. Hristijan Todorovski Karposh 112, Skopje</span>
+                <span>⏱️ 09:00 – 19:00</span>
+                <a href="tel:+38978272720">📞 078-272-720</a>
+                <a href="tel:+38971324294">071-324-294</a>
+            </div>
+            <div class="utility-right">
+                <span class="trust-chip">★ 4.8 Google · A+ Credit 2025</span>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="mk">MK</button>
+                    <button type="button" class="lang-btn" data-lang="sq">SQ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="brand" aria-label="Auto Enzoo Home">
+                <svg class="brand-crown" viewBox="0 0 48 36" fill="none" aria-hidden="true">
+                    <path d="M4 28L9 10L18 19L24 6L30 19L39 10L44 28H4Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                    <circle cx="24" cy="4" r="2.2" fill="#e11d48"/>
+                </svg>
+                <div>
+                    <strong class="brand-title">AUTO ENZOO</strong>
+                    <span class="brand-sub">ALWAYS THERE FOR YOU · SKOPJE</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#inventory" data-i18n="nav.inventory">Inventory</a>
+                <a href="#leasing" data-i18n="nav.leasing">Leasing</a>
+                <a href="#tradein" data-i18n="nav.tradein">Trade-In &amp; Import</a>
+                <a href="#instagram-proof" data-i18n="nav.social">Instagram</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="openCompareBtn">
+                    <span data-i18n="nav.compare">Compare</span>
+                    <span class="count-pill" id="compareCount">0</span>
+                </button>
+                <button type="button" class="btn btn-dark btn-sm" id="openAdminBtn" data-i18n="nav.admin">
+                    Admin CRUD
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero + Search -->
+        <section class="hero">
+            <div class="hero-media">
+                <img src="assets/cars/audi-r8-tiffany.jpg" alt="Auto Plac Enzoo Luxury Showroom Skopje" id="heroBgImg">
+                <div class="hero-scrim"></div>
+            </div>
+            <div class="container hero-content">
+                <div class="hero-badge" data-i18n="hero.badge">AUTO ENZO 2018 LLC · VERIFIED SKOPJE DEALER</div>
+                <h1 data-i18n="hero.title">Hand-Picked European Vehicles. Ready in Skopje.</h1>
+                <p data-i18n="hero.subtitle">
+                    Transparent specs, flexible monthly leasing, and direct Western European imports. Browse live stock or message us instantly.
+                </p>
+
+                <!-- AutoWelt-style Quick Search Box -->
+                <form class="hero-search" id="heroSearchForm">
+                    <div class="search-field">
+                        <label for="heroMake" data-i18n="filter.make">Make</label>
+                        <select id="heroMake">
+                            <option value="all">All Makes</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="heroFuel" data-i18n="filter.fuel">Fuel</label>
+                        <select id="heroFuel">
+                            <option value="all">All Fuel Types</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="Hybrid / Electric">Hybrid / Electric</option>
+                            <option value="Petrol">Petrol</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="heroTrans" data-i18n="filter.trans">Gearbox</label>
+                        <select id="heroTrans">
+                            <option value="all">Any Gearbox</option>
+                            <option value="Automatic">Automatic</option>
+                            <option value="Manual">Manual</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="heroMaxPrice" data-i18n="filter.maxPrice">Max Price (€)</label>
+                        <select id="heroMaxPrice">
+                            <option value="999999">No Limit</option>
+                            <option value="20000">Up to €20,000</option>
+                            <option value="35000">Up to €35,000</option>
+                            <option value="55000">Up to €55,000</option>
+                            <option value="90000">Up to €90,000</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary search-submit" data-i18n="hero.searchBtn">
+                        Show Vehicles
+                    </button>
+                </form>
+
+                <!-- Brand Pills -->
+                <div class="brand-strip" id="brandStrip">
+                    <button type="button" class="brand-pill active" data-make="all" data-i18n="filter.allMakes">All Makes</button>
+                    <button type="button" class="brand-pill" data-make="Audi">Audi</button>
+                    <button type="button" class="brand-pill" data-make="BMW">BMW</button>
+                    <button type="button" class="brand-pill" data-make="Volkswagen">Volkswagen</button>
+                    <button type="button" class="brand-pill" data-make="Land Rover">Land Rover</button>
+                    <button type="button" class="brand-pill" data-make="Mercedes-Benz">Mercedes-Benz</button>
+                    <button type="button" class="brand-pill" data-make="Porsche">Porsche</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory Section -->
+        <section class="section" id="inventory">
+            <div class="container">
+                <div class="section-head-row">
+                    <div>
+                        <span class="eyebrow" data-i18n="inv.eyebrow">LIVE DEALERSHIP STOCK</span>
+                        <h2 data-i18n="inv.title">Available Vehicles</h2>
+                    </div>
+                    <div class="inv-toolbar">
+                        <input type="search" id="invSearchInput" class="search-input" placeholder="Search model, trim, engine...">
+                        <select id="invSort" class="sort-select" aria-label="Sort vehicles">
+                            <option value="newest">Newest Arrivals</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="km-asc">Lowest Mileage</option>
+                        </select>
+                        <label class="toggle-check">
+                            <input type="checkbox" id="hideSoldCheck" checked>
+                            <span data-i18n="inv.hideSold">Hide Sold</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Secondary Filter Row -->
+                <div class="filter-bar">
+                    <select id="filterMake"><option value="all">All Makes</option></select>
+                    <select id="filterFuel">
+                        <option value="all">All Fuels</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="Hybrid / Electric">Hybrid / Electric</option>
+                        <option value="Petrol">Petrol</option>
+                    </select>
+                    <select id="filterTrans">
+                        <option value="all">Any Gearbox</option>
+                        <option value="Automatic">Automatic</option>
+                        <option value="Manual">Manual</option>
+                    </select>
+                    <select id="filterYear">
+                        <option value="0">Year: Any</option>
+                        <option value="2016">2016+</option>
+                        <option value="2018">2018+</option>
+                        <option value="2020">2020+</option>
+                    </select>
+                    <select id="filterMaxPrice">
+                        <option value="999999">Any Price</option>
+                        <option value="20000">≤ €20,000</option>
+                        <option value="35000">≤ €35,000</option>
+                        <option value="55000">≤ €55,000</option>
+                        <option value="90000">≤ €90,000</option>
+                    </select>
+                    <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn" data-i18n="inv.reset">Reset</button>
+                    <span class="results-count" id="resultsCount">0 vehicles</span>
+                </div>
+
+                <div class="car-grid" id="carGrid">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Leasing Calculator + Trade-In -->
+        <section class="section section-alt" id="leasing">
+            <div class="container dual-grid">
+                <div class="panel-card">
+                    <span class="eyebrow" data-i18n="lease.eyebrow">МОЖНОСТ ЗА ЛИЗИНГ / ПЛАЌАЊЕ НА РАТИ</span>
+                    <h2 data-i18n="lease.title">Monthly Leasing Calculator</h2>
+                    <p class="muted-p" data-i18n="lease.subtitle">Adjust down payment and term below—monthly estimates update live across every car card too.</p>
+
+                    <div class="calc-form">
+                        <div class="calc-row">
+                            <label for="calcPrice" data-i18n="lease.price">Vehicle Price (€)</label>
+                            <input type="number" id="calcPrice" value="32900" min="3000" step="500">
+                        </div>
+                        <div class="calc-row">
+                            <label for="calcDown"><span data-i18n="lease.down">Down Payment</span>: <strong id="calcDownLabel">25%</strong></label>
+                            <input type="range" id="calcDown" min="10" max="60" step="5" value="25">
+                        </div>
+                        <div class="calc-row">
+                            <label for="calcMonths"><span data-i18n="lease.term">Term</span>: <strong id="calcMonthsLabel">48 mo</strong></label>
+                            <input type="range" id="calcMonths" min="12" max="72" step="12" value="48">
+                        </div>
+                    </div>
+
+                    <div class="lease-result">
+                        <div>
+                            <span data-i18n="lease.monthly">Estimated Monthly Payment</span>
+                            <strong id="calcMonthlyOut">€579 / mo</strong>
+                        </div>
+                        <div>
+                            <span data-i18n="lease.financed">Financed Amount</span>
+                            <strong id="calcFinancedOut">€24,675</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card" id="tradein">
+                    <span class="eyebrow" data-i18n="trade.eyebrow">СТАРО ЗА НОВО &amp; EU IMPORTS</span>
+                    <h2 data-i18n="trade.title">Trade-In or Custom Order</h2>
+                    <p class="muted-p" data-i18n="trade.subtitle">Want to trade your current car or import a specific Audi, BMW, Mercedes, or Porsche from Germany? Send us the details.</p>
+
+                    <form id="tradeInForm" class="trade-form">
+                        <div class="form-2col">
+                            <input type="text" id="tradeName" required placeholder="Your Name">
+                            <input type="text" id="tradePhone" required placeholder="Phone / WhatsApp (+389...)">
+                        </div>
+                        <input type="text" id="tradeCar" required placeholder="Desired Car or Current Trade-In Vehicle (e.g. Golf 7 2018)">
+                        <button type="submit" class="btn btn-primary" data-i18n="trade.btn">Send Request via WhatsApp / Email →</button>
+                        <div class="inline-feedback" id="tradeFeedback" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instagram Showcase & Trust Proof -->
+        <section class="section" id="instagram-proof">
+            <div class="container proof-grid">
+                <div class="proof-copy">
+                    <span class="eyebrow" data-i18n="social.eyebrow">VERIFIED INSTAGRAM · @AUTOPLACENZO</span>
+                    <h2 data-i18n="social.title">Fresh Arrivals Posted Daily on Instagram</h2>
+                    <p class="muted-p" data-i18n="social.subtitle">
+                        Follow 5,280+ buyers on @autoplacenzo for instant walkarounds, fresh arrivals, and leasing offers—synced straight from our Admin Panel.
+                    </p>
+
+                    <div class="trust-badges">
+                        <div class="trust-box">
+                            <strong>CompanyWall A+ (2025)</strong>
+                            <span>АУТО ЕНЗО 2018 ДОО · Cert. CWB-25-52789</span>
+                        </div>
+                        <div class="trust-box">
+                            <strong>4.8 ★ Google Maps</strong>
+                            <span>Alexander Turunjov 11a / Bul. Karposh 112, Skopje</span>
+                        </div>
+                    </div>
+
+                    <div class="proof-actions">
+                        <a href="https://www.instagram.com/autoplacenzo/" target="_blank" rel="noopener" class="btn btn-primary">Follow @autoplacenzo ↗</a>
+                        <a href="https://www.facebook.com/209899776227105" target="_blank" rel="noopener" class="btn btn-outline">Facebook Page ↗</a>
+                    </div>
+                </div>
+
+                <div class="ig-screenshot-frame">
+                    <div class="ig-frame-bar">
+                        <span></span><span></span><span></span>
+                        <small>instagram.com/autoplacenzo</small>
+                    </div>
+                    <img src="assets/instagram-autoplacenzo.png" alt="Auto Plac Enzooo Official Instagram Profile Screenshot">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Location -->
+        <section class="section section-alt" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-card">
+                    <span class="eyebrow" data-i18n="contact.eyebrow">VISIT OUR SHOWROOM</span>
+                    <h2 data-i18n="contact.title">Auto Plac Enzoo — Skopje</h2>
+                    <div class="contact-list">
+                        <div><strong>Address:</strong> Bulevar Hristijan Todorovski Karposh 112 (Alexander Turunjov 11a), 1000 Skopje</div>
+                        <div><strong>Sales Phones:</strong> <a href="tel:+38978272720">+389 78 272 720</a> · <a href="tel:+38971324294">+389 71 324 294</a> · <a href="tel:+38976277771">+389 76 277 771</a></div>
+                        <div><strong>Email:</strong> <a href="mailto:info@autoenzoo.com">info@autoenzoo.com</a></div>
+                        <div><strong>Working Hours:</strong> Mon–Sat 09:00 – 19:00 · Sun 10:00 – 16:00</div>
+                    </div>
+                </div>
+
+                <div class="map-card">
+                    <iframe
+                        title="Autoplac Enzoo Skopje Location"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.google.com/maps?q=Autoplac+Enzoo+Skopje&output=embed">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>AUTO ENZOO</strong>
+                <p>АУТО ЕНЗО 2018 ДОО · Skopje, North Macedonia</p>
+            </div>
+            <div class="footer-links">
+                <a href="#inventory">Inventory</a>
+                <a href="#leasing">Leasing</a>
+                <a href="https://www.instagram.com/autoplacenzo/" target="_blank" rel="noopener">Instagram</a>
+                <button type="button" class="link-btn" id="footerAdminBtn">Dealer Admin</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vehicle Details Modal -->
+    <div class="modal-backdrop" id="carModal" hidden role="dialog" aria-modal="true">
+        <div class="modal-card detail-modal">
+            <div class="modal-head">
+                <div>
+                    <span class="eyebrow" id="detailBadge">VERIFIED STOCK</span>
+                    <h3 id="detailTitle">Vehicle Name</h3>
+                </div>
+                <button type="button" class="icon-close" id="closeCarModal" aria-label="Close">✕</button>
+            </div>
+            <div class="detail-body" id="detailBody"></div>
+        </div>
+    </div>
+
+    <!-- Compare Modal -->
+    <div class="modal-backdrop" id="compareModal" hidden role="dialog" aria-modal="true">
+        <div class="modal-card compare-modal">
+            <div class="modal-head">
+                <div>
+                    <span class="eyebrow">SIDE-BY-SIDE</span>
+                    <h3>Compare Vehicles (Max 3)</h3>
+                </div>
+                <div class="modal-head-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="clearCompareBtn">Clear All</button>
+                    <button type="button" class="icon-close" id="closeCompareModal" aria-label="Close">✕</button>
+                </div>
+            </div>
+            <div class="compare-body" id="compareBody"></div>
+        </div>
+    </div>
+
+    <!-- Admin CRUD + Social Share Modal -->
+    <div class="modal-backdrop" id="adminModal" hidden role="dialog" aria-modal="true">
+        <div class="modal-card admin-modal">
+            <div class="modal-head">
+                <div>
+                    <span class="eyebrow">DEALER INVENTORY MANAGER</span>
+                    <h3>Auto Enzoo Admin Panel (CRUD &amp; Social Import)</h3>
+                </div>
+                <div class="modal-head-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn">Reset Demo Stock</button>
+                    <button type="button" class="icon-close" id="closeAdminModal" aria-label="Close">✕</button>
+                </div>
+            </div>
+
+            <!-- PIN Gate -->
+            <div class="admin-auth" id="adminAuthBox">
+                <p>Enter Dealer PIN to add, edit, remove vehicles, and export directly to Instagram / Facebook.</p>
+                <p class="pin-hint">Demo PIN: <code>2026</code></p>
+                <form id="adminPinForm" class="pin-form">
+                    <input type="password" id="adminPinInput" placeholder="Enter PIN (2026)" required>
+                    <button type="submit" class="btn btn-primary">Unlock Admin</button>
+                </form>
+                <div class="inline-feedback error" id="pinError" hidden>Incorrect PIN. Try 2026.</div>
+            </div>
+
+            <!-- Admin Workspace -->
+            <div class="admin-workspace" id="adminWorkspace" hidden>
+                <div class="admin-cols">
+                    <!-- Create / Edit Form -->
+                    <form class="admin-form" id="carCrudForm">
+                        <h4 id="crudFormTitle">Add New Vehicle</h4>
+                        <input type="hidden" id="crudId">
+
+                        <div class="form-2col">
+                            <div class="field">
+                                <label for="crudMake">Make *</label>
+                                <input type="text" id="crudMake" required placeholder="e.g. Audi">
+                            </div>
+                            <div class="field">
+                                <label for="crudModel">Model &amp; Trim *</label>
+                                <input type="text" id="crudModel" required placeholder="e.g. Q5 2.0 TDI Quattro">
+                            </div>
+                        </div>
+
+                        <div class="form-3col">
+                            <div class="field">
+                                <label for="crudYear">Year *</label>
+                                <input type="number" id="crudYear" required min="2000" max="2027" value="2021">
+                            </div>
+                            <div class="field">
+                                <label for="crudPrice">Price (€, 0 = On Request)</label>
+                                <input type="number" id="crudPrice" min="0" step="100" value="28900">
+                            </div>
+                            <div class="field">
+                                <label for="crudMileage">Mileage (km)</label>
+                                <input type="number" id="crudMileage" min="0" step="1000" value="145000">
+                            </div>
+                        </div>
+
+                        <div class="form-3col">
+                            <div class="field">
+                                <label for="crudFuel">Fuel</label>
+                                <select id="crudFuel">
+                                    <option value="Diesel">Diesel</option>
+                                    <option value="Hybrid / Electric">Hybrid / Electric</option>
+                                    <option value="Petrol">Petrol</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="crudPower">Engine / Power</label>
+                                <input type="text" id="crudPower" placeholder="e.g. 2.0 TDI · 204ps" value="2.0 TDI · 190ps">
+                            </div>
+                            <div class="field">
+                                <label for="crudTrans">Gearbox</label>
+                                <select id="crudTrans">
+                                    <option value="Automatic">Automatic</option>
+                                    <option value="Manual">Manual</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-2col">
+                            <div class="field">
+                                <label for="crudStatus">Status</label>
+                                <select id="crudStatus">
+                                    <option value="Available">Available</option>
+                                    <option value="Featured">Featured</option>
+                                    <option value="Reserved">Reserved</option>
+                                    <option value="Sold">Sold</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="crudReg">Registration / Note</label>
+                                <input type="text" id="crudReg" placeholder="e.g. Reg: 12.2027 · S-Line">
+                            </div>
+                        </div>
+
+                        <!-- Multi-photo Upload -->
+                        <div class="field">
+                            <label for="crudPhotos">Vehicle Photos (Uploaded photos import straight to Share Sheet)</label>
+                            <div class="dropzone" id="photoDropzone">
+                                <input type="file" id="crudPhotos" accept="image/*" multiple>
+                                <span>Drop car photos here or click to select from Phone / PC</span>
+                            </div>
+                            <div class="upload-thumbs" id="uploadThumbs"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="crudDesc">Description</label>
+                            <textarea id="crudDesc" rows="2" placeholder="Key equipment, service history, leasing option..."></textarea>
+                        </div>
+
+                        <div class="crud-actions">
+                            <button type="submit" class="btn btn-primary" data-share-after="false" id="saveCarBtn">Save Vehicle</button>
+                            <button type="button" class="btn btn-dark" id="saveAndShareBtn">Save &amp; Share to IG / FB →</button>
+                            <button type="button" class="btn btn-outline" id="cancelEditBtn" hidden>Cancel Edit</button>
+                        </div>
+                    </form>
+
+                    <!-- Inventory Management Table -->
+                    <div class="admin-list-wrap">
+                        <h4>Manage Stock (<span id="adminStockCount">0</span>)</h4>
+                        <div class="admin-stock-list" id="adminStockList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share to Instagram / Facebook Studio Modal -->
+    <div class="modal-backdrop" id="shareModal" hidden role="dialog" aria-modal="true">
+        <div class="modal-card share-modal">
+            <div class="modal-head">
+                <div>
+                    <span class="eyebrow">SOCIAL EXPORT STUDIO</span>
+                    <h3 id="shareCarTitle">Share Vehicle to Instagram / Facebook</h3>
+                </div>
+                <button type="button" class="icon-close" id="closeShareModal" aria-label="Close">✕</button>
+            </div>
+            <div class="share-body">
+                <div class="share-left">
+                    <div class="platform-tabs" role="group" aria-label="Target platform">
+                        <button type="button" class="plat-btn active" data-platform="instagram">Instagram (Feed / Story)</button>
+                        <button type="button" class="plat-btn" data-platform="facebook">Facebook Page / Post</button>
+                    </div>
+
+                    <label class="toggle-check" style="margin-bottom:0.75rem;">
+                        <input type="checkbox" id="shareSinglePhotoCheck">
+                        <span>Share lead photo only (1 photo — recommended if iPhone Share Sheet hides Instagram on multi-photo)</span>
+                    </label>
+
+                    <div class="diag-box" id="shareDiagnostics"></div>
+
+                    <div class="field">
+                        <label for="shareCaption">Ready-to-Post Caption (auto-copied on share)</label>
+                        <textarea id="shareCaption" rows="7"></textarea>
+                    </div>
+
+                    <div class="share-btn-row">
+                        <button type="button" class="btn btn-primary" id="triggerNativeShareBtn">
+                            Import Photos &amp; Open App Sheet (Mobile) →
+                        </button>
+                        <button type="button" class="btn btn-dark" id="triggerPcWebBtn">
+                            Open Instagram Web &amp; Prepare Files (PC) ↗
+                        </button>
+                    </div>
+
+                    <div class="share-utils-row">
+                        <button type="button" class="btn btn-outline btn-sm" id="copyCaptionOnlyBtn">Copy Caption</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="copyImageClipboardBtn">Copy Lead Photo (Ctrl+V)</button>
+                        <button type="button" class="btn btn-outline btn-sm" id="downloadPhotosOnlyBtn">Download Photo(s)</button>
+                    </div>
+
+                    <div class="inline-feedback" id="shareFeedback" hidden></div>
+                    <div class="pc-web-guide" id="pcWebGuide" hidden></div>
+                </div>
+
+                <div class="share-right">
+                    <div class="social-preview-card">
+                        <div class="social-preview-head">
+                            <span class="ig-dot"></span>
+                            <strong>@autoplacenzo</strong>
+                            <small id="sharePreviewPlatform">Instagram Preview</small>
+                        </div>
+                        <div class="social-preview-img-wrap">
+                            <img id="sharePreviewImg" src="" alt="Preview">
+                            <span class="photo-badge" id="sharePhotoCount">1 photo ready</span>
+                        </div>
+                        <p class="social-preview-caption" id="sharePreviewText"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" hidden role="status"></div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
