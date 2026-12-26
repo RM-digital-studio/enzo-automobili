@@ -240,7 +240,7 @@
                     <span class="eyebrow" data-i18n="social.eyebrow">VERIFIED INSTAGRAM · @AUTOPLACENZO</span>
                     <h2 data-i18n="social.title">Fresh Arrivals Posted Daily on Instagram</h2>
                     <p class="muted-p" data-i18n="social.subtitle">
-                        Follow 5,280+ buyers on @autoplacenzo for instant walkarounds, fresh arrivals, and showroom updates—synced straight from our Admin Panel.
+                        Follow 5,280+ buyers on @autoplacenzo for instant walkarounds, fresh arrivals, and showroom updates—with direct post links on every vehicle.
                     </p>
 
                     <div class="trust-badges">
@@ -349,7 +349,7 @@
             <div class="modal-head">
                 <div>
                     <span class="eyebrow">DEALER INVENTORY MANAGER</span>
-                    <h3>Auto Enzoo Admin Panel (CRUD &amp; Social Import)</h3>
+                    <h3>Auto Enzoo Admin Panel</h3>
                 </div>
                 <div class="modal-head-actions">
                     <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn">Reset Demo Stock</button>
@@ -359,7 +359,7 @@
 
             <!-- PIN Gate -->
             <div class="admin-auth" id="adminAuthBox">
-                <p>Enter Dealer PIN to add, edit, remove vehicles, and export directly to Instagram / Facebook.</p>
+                <p>Enter Dealer PIN to add, edit, or remove vehicles in live stock.</p>
                 <p class="pin-hint">Demo PIN: <code>2026</code></p>
                 <form id="adminPinForm" class="pin-form">
                     <input type="password" id="adminPinInput" placeholder="Enter PIN (2026)" required>
@@ -442,7 +442,7 @@
 
                         <!-- Multi-photo Upload -->
                         <div class="field">
-                            <label for="crudPhotos">Vehicle Photos (Uploaded photos import straight to Share Sheet)</label>
+                            <label for="crudPhotos">Vehicle Photos</label>
                             <div class="dropzone" id="photoDropzone">
                                 <input type="file" id="crudPhotos" accept="image/*" multiple>
                                 <span>Drop car photos here or click to select from Phone / PC</span>
@@ -451,13 +451,17 @@
                         </div>
 
                         <div class="field">
+                            <label for="crudIgUrl">Instagram Post Link (Optional)</label>
+                            <input type="url" id="crudIgUrl" placeholder="https://www.instagram.com/autoplacenzo/p/...">
+                        </div>
+
+                        <div class="field">
                             <label for="crudDesc">Description</label>
                             <textarea id="crudDesc" rows="2" placeholder="Key equipment, service history, condition notes..."></textarea>
                         </div>
 
                         <div class="crud-actions">
-                            <button type="submit" class="btn btn-primary" data-share-after="false" id="saveCarBtn">Save Vehicle</button>
-                            <button type="button" class="btn btn-dark" id="saveAndShareBtn">Save &amp; Share to IG / FB →</button>
+                            <button type="submit" class="btn btn-primary" id="saveCarBtn">Save Vehicle</button>
                             <button type="button" class="btn btn-outline" id="cancelEditBtn" hidden>Cancel Edit</button>
                         </div>
                     </form>
@@ -466,72 +470,6 @@
                     <div class="admin-list-wrap">
                         <h4>Manage Stock (<span id="adminStockCount">0</span>)</h4>
                         <div class="admin-stock-list" id="adminStockList"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Share to Instagram / Facebook Studio Modal -->
-    <div class="modal-backdrop" id="shareModal" hidden role="dialog" aria-modal="true">
-        <div class="modal-card share-modal">
-            <div class="modal-head">
-                <div>
-                    <span class="eyebrow">SOCIAL EXPORT STUDIO</span>
-                    <h3 id="shareCarTitle">Share Vehicle to Instagram / Facebook</h3>
-                </div>
-                <button type="button" class="icon-close" id="closeShareModal" aria-label="Close">✕</button>
-            </div>
-            <div class="share-body">
-                <div class="share-left">
-                    <div class="platform-tabs" role="group" aria-label="Target platform">
-                        <button type="button" class="plat-btn active" data-platform="instagram">Instagram (Feed / Story)</button>
-                        <button type="button" class="plat-btn" data-platform="facebook">Facebook Page / Post</button>
-                    </div>
-
-                    <label class="toggle-check" style="margin-bottom:0.75rem;">
-                        <input type="checkbox" id="shareSinglePhotoCheck">
-                        <span>Share lead photo only (1 photo — recommended if iPhone Share Sheet hides Instagram on multi-photo)</span>
-                    </label>
-
-                    <div class="diag-box" id="shareDiagnostics"></div>
-
-                    <div class="field">
-                        <label for="shareCaption">Ready-to-Post Caption (auto-copied on share)</label>
-                        <textarea id="shareCaption" rows="7"></textarea>
-                    </div>
-
-                    <div class="share-btn-row">
-                        <button type="button" class="btn btn-primary" id="triggerNativeShareBtn">
-                            Import Photos &amp; Open App Sheet (Mobile) →
-                        </button>
-                        <button type="button" class="btn btn-dark" id="triggerPcWebBtn">
-                            Open Instagram Web &amp; Prepare Files (PC) ↗
-                        </button>
-                    </div>
-
-                    <div class="share-utils-row">
-                        <button type="button" class="btn btn-outline btn-sm" id="copyCaptionOnlyBtn">Copy Caption</button>
-                        <button type="button" class="btn btn-outline btn-sm" id="copyImageClipboardBtn">Copy Lead Photo (Ctrl+V)</button>
-                        <button type="button" class="btn btn-outline btn-sm" id="downloadPhotosOnlyBtn">Download Photo(s)</button>
-                    </div>
-
-                    <div class="inline-feedback" id="shareFeedback" hidden></div>
-                    <div class="pc-web-guide" id="pcWebGuide" hidden></div>
-                </div>
-
-                <div class="share-right">
-                    <div class="social-preview-card">
-                        <div class="social-preview-head">
-                            <span class="ig-dot"></span>
-                            <strong>@autoplacenzo</strong>
-                            <small id="sharePreviewPlatform">Instagram Preview</small>
-                        </div>
-                        <div class="social-preview-img-wrap">
-                            <img id="sharePreviewImg" src="" alt="Preview">
-                            <span class="photo-badge" id="sharePhotoCount">1 photo ready</span>
-                        </div>
-                        <p class="social-preview-caption" id="sharePreviewText"></p>
                     </div>
                 </div>
             </div>

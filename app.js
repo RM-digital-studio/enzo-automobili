@@ -139,7 +139,7 @@
             "trade.btn": "Send Request via WhatsApp / Email →",
             "social.eyebrow": "VERIFIED INSTAGRAM · @AUTOPLACENZO",
             "social.title": "Fresh Arrivals Posted Daily on Instagram",
-            "social.subtitle": "Follow 5,280+ buyers on @autoplacenzo for instant walkarounds, fresh arrivals, and showroom updates—synced straight from our Admin Panel.",
+            "social.subtitle": "Follow 5,280+ buyers on @autoplacenzo for instant walkarounds, fresh arrivals, and showroom updates—with direct post links on every vehicle.",
             "contact.eyebrow": "VISIT OUR SHOWROOM",
             "contact.title": "Auto Plac Enzoo — Skopje"
         },
@@ -178,7 +178,7 @@
             "trade.btn": "Испрати барање →",
             "social.eyebrow": "ВЕРИФИКУВАН INSTAGRAM · @AUTOPLACENZO",
             "social.title": "Нови пристигнувања секој ден на Instagram",
-            "social.subtitle": "Следете нè на @autoplacenzo заедно со 5,280+ купувачи—директно поврзано со нашиот Админ Панел.",
+            "social.subtitle": "Следете нè на @autoplacenzo заедно со 5,280+ купувачи—со директни линкови до објавите на секое возило.",
             "contact.eyebrow": "ПОСЕТЕТЕ ГО НАШИОТ ПЛАЦ",
             "contact.title": "Auto Plac Enzoo — Скопје"
         },
@@ -217,7 +217,7 @@
             "trade.btn": "Dërgo Kërkesën →",
             "social.eyebrow": "INSTAGRAM I VERIFIKUAR · @AUTOPLACENZO",
             "social.title": "Ardhje të reja çdo ditë në Instagram",
-            "social.subtitle": "Ndiqni @autoplacenzo me mbi 5,280 ndjekës—e lidhur direkt me Panelin Admin.",
+            "social.subtitle": "Ndiqni @autoplacenzo me mbi 5,280 ndjekës—me lidhje direkte te postimet për çdo automjet.",
             "contact.eyebrow": "VIZITONI SALLONIN TONË",
             "contact.title": "Auto Plac Enzoo — Shkup"
         }
@@ -228,9 +228,7 @@
         compareIds: [],
         lang: localStorage.getItem("enzo_lang") || "en",
         adminUnlocked: sessionStorage.getItem("enzo_admin_ok") === "1",
-        uploadedPhotos: [],
-        shareCarId: null,
-        sharePlatform: "instagram"
+        uploadedPhotos: []
     };
 
     const $ = (s, r = document) => r.querySelector(s);
@@ -375,16 +373,11 @@
                 </table>
                 <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
                     <a href="tel:+38978272720" class="btn btn-primary btn-sm">Call 078-272-720</a>
-                    ${c.igUrl ? `<a href="${c.igUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Instagram Post ↗</a>` : ""}
-                    <button type="button" class="btn btn-dark btn-sm" id="detailShareBtn">Share to IG / FB</button>
+                    <a href="${c.igUrl || "https://www.instagram.com/autoplacenzo/"}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">${c.igUrl ? "Instagram Post ↗" : "@autoplacenzo ↗"}</a>
                 </div>
             </div>
         `;
         $("#carModal").hidden = false;
-        $("#detailShareBtn").addEventListener("click", () => {
-            $("#carModal").hidden = true;
-            openShareModal(c.id);
-        });
     }
 
     function toggleCompare(id) {
@@ -442,7 +435,7 @@
                     <div style="font-size:0.78rem;color:var(--muted);">${formatEur(c.price)} · ${Number(c.mileage || 0).toLocaleString("en-US")} km · <b>${c.status}</b></div>
                     <div class="admin-row-actions">
                         <button type="button" class="btn btn-outline btn-xs admin-edit-btn" data-id="${c.id}">Edit</button>
-                        <button type="button" class="btn btn-ig btn-xs admin-share-btn" data-id="${c.id}">Share IG / FB</button>
+                        ${c.igUrl ? `<a href="${c.igUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-xs">IG Post ↗</a>` : ""}
                         <button type="button" class="btn btn-danger btn-xs admin-del-btn" data-id="${c.id}">Delete</button>
                     </div>
                 </div>
@@ -450,7 +443,6 @@
         `).join("");
 
         $$(".admin-edit-btn").forEach((b) => b.addEventListener("click", () => startEditCar(b.dataset.id)));
-        $$(".admin-share-btn").forEach((b) => b.addEventListener("click", () => openShareModal(b.dataset.id)));
         $$(".admin-del-btn").forEach((b) => b.addEventListener("click", () => deleteCar(b.dataset.id)));
     }
 
@@ -477,6 +469,7 @@
         $("#crudTrans").value = c.trans;
         $("#crudStatus").value = c.status;
         $("#crudReg").value = c.reg || "";
+        $("#crudIgUrl").value = c.igUrl || "";
         $("#crudDesc").value = c.desc || "";
         state.uploadedPhotos = [...(c.photos || [])];
         renderUploadThumbs();
@@ -525,10 +518,10 @@
         const encoded = await Promise.all(files.map(compressImageFile));
         state.uploadedPhotos = state.uploadedPhotos.concat(encoded);
         renderUploadThumbs();
-        toast(`${files.length} photo(s) ready for listing & Instagram import.`);
+        toast(`${files.length} photo(s) ready for listing.`);
     }
 
-    function saveCrudVehicle(openShareAfter) {
+    function saveCrudVehicle() {
         const make = $("#crudMake").value.trim();
         const model = $("#crudModel").value.trim();
         if (!make || !model) {
@@ -553,6 +546,7 @@
             trans: $("#crudTrans").value,
             status: $("#crudStatus").value,
             reg: $("#crudReg").value.trim(),
+            igUrl: $("#crudIgUrl").value.trim(),
             desc: $("#crudDesc").value.trim(),
             photos
         };
@@ -571,232 +565,6 @@
         renderInventory();
         renderAdminList();
         resetCrudForm();
-
-        if (openShareAfter) {
-            openShareModal(payload.id);
-        }
-    }
-
-    /* Social Share Studio (Instagram & Facebook Direct File Import) */
-    function buildSocialCaption(car, platform) {
-        const priceLine = car.price > 0 ? `💶 Цена: ${formatEur(car.price)}` : `💶 Цена: По договор / Инбокс`;
-        const base = [
-            `🚘 ${car.make.toUpperCase()} ${car.model} (${car.year})`,
-            `⚙️ ${car.fuel} · ${car.power} · ${car.trans}`,
-            `🛣️ ${Number(car.mileage || 0).toLocaleString("en-US")} km`,
-            car.reg ? `📋 ${car.reg}` : "",
-            priceLine,
-            ``,
-            car.desc ? `${car.desc}\n` : "",
-            `📞 078-272-720 · 071-324-294`,
-            `📍 Бул. Христијан Тодоровски Карпош 112, Скопје`,
-            `⏱️ Пон–Саб 09:00–19:00`,
-            ``,
-            platform === "instagram"
-                ? `#AutoEnzoo #AutoPlacEnzoo #Skopje #Automobili #KoliVoSkopje #${car.make.replace(/\s+/g, "")}`
-                : `🌐 Повеќе возила на нашата веб-страница!`
-        ];
-        return base.filter((line, i, arr) => !(line === "" && arr[i - 1] === "")).join("\n");
-    }
-
-    async function photosToFiles(car, singleOnly) {
-        let urls = (car.photos && car.photos.length) ? car.photos : ["assets/cars/audi-q4-etron.jpg"];
-        if (singleOnly) urls = [urls[0]];
-        const files = [];
-        for (let i = 0; i < urls.length; i++) {
-            const resp = await fetch(urls[i]);
-            const blob = await resp.blob();
-            const ext = (blob.type && blob.type.includes("png")) ? "png" : "jpg";
-            const safeName = `${car.make}-${car.model}-${i + 1}.${ext}`.toLowerCase().replace(/[^a-z0-9.-]+/g, "-");
-            files.push(new File([blob], safeName, { type: blob.type || "image/jpeg" }));
-        }
-        return files;
-    }
-
-    function updateShareDiagnostics(files) {
-        const hasShare = typeof navigator.share === "function";
-        const canShareFiles = hasShare && typeof navigator.canShare === "function" && navigator.canShare({ files });
-        const secure = window.isSecureContext;
-        const box = $("#shareDiagnostics");
-        box.innerHTML = `
-            <strong>Live App Import Status:</strong>
-            <div>• Web Share API: <b>${hasShare ? "Available" : "Not available"}</b> · Secure Context: <b>${secure ? "Yes" : "No"}</b></div>
-            <div>• Direct Photo File Import (<code>canShare({ files })</code>): <b>${canShareFiles ? "READY (opens native Share Sheet to Instagram/Facebook)" : "Desktop Fallback Active (downloads photos + copies caption + opens app)"}</b></div>
-        `;
-        return canShareFiles;
-    }
-
-    async function openShareModal(carId) {
-        const car = state.cars.find((c) => c.id === carId);
-        if (!car) return;
-        state.shareCarId = carId;
-        $("#shareCarTitle").textContent = `Share: ${car.make} ${car.model}`;
-        $("#sharePreviewImg").src = (car.photos && car.photos[0]) || "assets/cars/audi-q4-etron.jpg";
-        $("#sharePhotoCount").textContent = `${(car.photos || []).length || 1} photo(s) ready`;
-        $("#shareSinglePhotoCheck").checked = false;
-        $("#shareFeedback").hidden = true;
-        $("#pcWebGuide").hidden = true;
-        setSharePlatform(state.sharePlatform);
-        $("#shareModal").hidden = false;
-
-        try {
-            const files = await photosToFiles(car, $("#shareSinglePhotoCheck").checked);
-            updateShareDiagnostics(files);
-        } catch {
-            $("#shareDiagnostics").textContent = "Photo conversion fallback ready.";
-        }
-    }
-
-    function setSharePlatform(platform) {
-        state.sharePlatform = platform;
-        $$(".plat-btn").forEach((b) => b.classList.toggle("active", b.dataset.platform === platform));
-        const car = state.cars.find((c) => c.id === state.shareCarId);
-        if (!car) return;
-        const caption = buildSocialCaption(car, platform);
-        $("#shareCaption").value = caption;
-        $("#sharePreviewText").textContent = caption;
-        $("#sharePreviewPlatform").textContent = platform === "instagram" ? "Instagram Preview" : "Facebook Preview";
-        $("#triggerNativeShareBtn").textContent = platform === "instagram"
-            ? "Import Photos & Open App Sheet (Mobile) →"
-            : "Import Photos & Share via App Sheet (Mobile) →";
-        $("#triggerPcWebBtn").textContent = platform === "instagram"
-            ? "Open Instagram Web & Prepare Files (PC) ↗"
-            : "Open Facebook Web & Prepare Files (PC) ↗";
-    }
-
-    function fileToPngBlob(file) {
-        return new Promise((resolve, reject) => {
-            const url = URL.createObjectURL(file);
-            const img = new Image();
-            img.onload = () => {
-                const canvas = document.createElement("canvas");
-                canvas.width = img.naturalWidth || img.width;
-                canvas.height = img.naturalHeight || img.height;
-                canvas.getContext("2d").drawImage(img, 0, 0);
-                URL.revokeObjectURL(url);
-                canvas.toBlob((blob) => {
-                    if (blob) resolve(blob);
-                    else reject(new Error("PNG conversion failed"));
-                }, "image/png");
-            };
-            img.onerror = () => {
-                URL.revokeObjectURL(url);
-                reject(new Error("Image load failed"));
-            };
-            img.src = url;
-        });
-    }
-
-    async function copyLeadImageToClipboard(file) {
-        if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
-            return false;
-        }
-        try {
-            const pngBlob = await fileToPngBlob(file);
-            await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
-            return true;
-        } catch {
-            return false;
-        }
-    }
-
-    async function executePcWebImport() {
-        const car = state.cars.find((c) => c.id === state.shareCarId);
-        if (!car) return;
-        const caption = $("#shareCaption").value;
-        const feedback = $("#shareFeedback");
-        const guide = $("#pcWebGuide");
-
-        try {
-            await navigator.clipboard.writeText(caption);
-        } catch {
-            // ignore clipboard failure
-        }
-
-        const files = await photosToFiles(car, $("#shareSinglePhotoCheck").checked);
-        triggerDownloadFiles(files);
-
-        const isIg = state.sharePlatform === "instagram";
-        const webUrl = isIg
-            ? "https://www.instagram.com/"
-            : "https://www.facebook.com/209899776227105";
-        window.open(webUrl, "_blank", "noopener");
-
-        feedback.className = "inline-feedback";
-        feedback.innerHTML = `PC Web Export ready: <b>${files.length}</b> photo(s) downloaded, caption copied to clipboard, and <b>${isIg ? "Instagram Web" : "Facebook Web"}</b> opened.`;
-        feedback.hidden = false;
-
-        guide.innerHTML = isIg
-            ? `<strong>Quick PC Upload Steps (Instagram Web):</strong>
-               <ol>
-                 <li>In the Instagram tab, click <b>+ Create</b> (left menu).</li>
-                 <li>Drag the downloaded <code>${files[0].name}</code>${files.length > 1 ? ` (+${files.length - 1} more)` : ""} from your Downloads bar into the upload window.</li>
-                 <li>Click Next → press <b>Ctrl+V</b> in the caption box (already copied) and publish!</li>
-               </ol>`
-            : `<strong>Quick PC Upload Steps (Facebook Web):</strong>
-               <ol>
-                 <li>In the Facebook tab, open <b>Create post</b> → <b>Photo/video</b>.</li>
-                 <li>Drop the downloaded <code>${files[0].name}</code> or click <b>Copy Lead Photo (Ctrl+V)</b> above and press <b>Ctrl+V</b> directly inside the post box.</li>
-                 <li>Paste the caption (already copied) and click <b>Post</b>!</li>
-               </ol>`;
-        guide.hidden = false;
-    }
-
-    function triggerDownloadFiles(files) {
-        files.forEach((f) => {
-            const url = URL.createObjectURL(f);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = f.name;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 4000);
-        });
-    }
-
-    async function executeSocialShare() {
-        const car = state.cars.find((c) => c.id === state.shareCarId);
-        if (!car) return;
-        const caption = $("#shareCaption").value;
-        const feedback = $("#shareFeedback");
-
-        try {
-            await navigator.clipboard.writeText(caption);
-        } catch {
-            // ignore clipboard failure
-        }
-
-        const files = await photosToFiles(car, $("#shareSinglePhotoCheck").checked);
-        const canShareFiles = typeof navigator.share === "function"
-            && typeof navigator.canShare === "function"
-            && navigator.canShare({ files });
-
-        if (canShareFiles) {
-            try {
-                await navigator.share({
-                    files,
-                    title: `${car.make} ${car.model} (${car.year}) — Auto Enzoo`,
-                    text: caption
-                });
-                feedback.className = "inline-feedback";
-                feedback.textContent = "Native Share Sheet opened with car photos attached and caption copied!";
-                feedback.hidden = false;
-                return;
-            } catch (err) {
-                if (err && err.name === "AbortError") return;
-            }
-        }
-
-        // Desktop / unsupported Web Share Files fallback
-        triggerDownloadFiles(files);
-        const targetUrl = state.sharePlatform === "instagram"
-            ? "https://www.instagram.com/"
-            : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(caption)}`;
-
-        feedback.className = "inline-feedback";
-        feedback.innerHTML = `Caption copied &amp; <b>${files.length}</b> photo(s) downloaded! Desktop browsers don't allow direct app file injection—<a href="${targetUrl}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">open ${state.sharePlatform === "instagram" ? "Instagram" : "Facebook"} now</a> and drop the downloaded photo(s) + paste. (Test on mobile Safari/Chrome over HTTPS for direct app share-sheet import.)`;
-        feedback.hidden = false;
     }
 
     /* Language */
@@ -926,49 +694,8 @@
 
         $("#carCrudForm").addEventListener("submit", (e) => {
             e.preventDefault();
-            saveCrudVehicle(false);
+            saveCrudVehicle();
         });
-        $("#saveAndShareBtn").addEventListener("click", () => saveCrudVehicle(true));
         $("#cancelEditBtn").addEventListener("click", resetCrudForm);
-
-        /* Share Studio Events */
-        $("#closeShareModal").addEventListener("click", () => { $("#shareModal").hidden = true; });
-        $$(".plat-btn").forEach((b) => b.addEventListener("click", () => setSharePlatform(b.dataset.platform)));
-        $("#shareCaption").addEventListener("input", () => {
-            $("#sharePreviewText").textContent = $("#shareCaption").value;
-        });
-        $("#triggerNativeShareBtn").addEventListener("click", executeSocialShare);
-        $("#triggerPcWebBtn").addEventListener("click", executePcWebImport);
-        $("#shareSinglePhotoCheck").addEventListener("change", async () => {
-            const car = state.cars.find((c) => c.id === state.shareCarId);
-            if (!car) return;
-            const singleOnly = $("#shareSinglePhotoCheck").checked;
-            const total = (car.photos && car.photos.length) ? car.photos.length : 1;
-            $("#sharePhotoCount").textContent = singleOnly ? "1 lead photo selected" : `${total} photo(s) ready`;
-            const files = await photosToFiles(car, singleOnly);
-            updateShareDiagnostics(files);
-        });
-        $("#copyCaptionOnlyBtn").addEventListener("click", async () => {
-            try {
-                await navigator.clipboard.writeText($("#shareCaption").value);
-                toast("Caption copied ✓");
-            } catch {
-                toast("Unable to access clipboard");
-            }
-        });
-        $("#copyImageClipboardBtn").addEventListener("click", async () => {
-            const car = state.cars.find((c) => c.id === state.shareCarId);
-            if (!car) return;
-            const files = await photosToFiles(car);
-            const ok = await copyLeadImageToClipboard(files[0]);
-            toast(ok ? "Lead photo copied to clipboard (press Ctrl+V in Facebook) ✓" : "Image clipboard unsupported in this browser—use Download Photo(s)");
-        });
-        $("#downloadPhotosOnlyBtn").addEventListener("click", async () => {
-            const car = state.cars.find((c) => c.id === state.shareCarId);
-            if (!car) return;
-            const files = await photosToFiles(car);
-            triggerDownloadFiles(files);
-            toast(`Downloaded ${files.length} photo(s) ✓`);
-        });
     });
 })();

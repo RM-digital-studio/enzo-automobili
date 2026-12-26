@@ -501,7 +501,6 @@ button, input, select, textarea { font-family: inherit; }
     box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
 }
 .admin-modal { max-width: 1120px; }
-.share-modal { max-width: 940px; }
 .modal-head {
     display: flex;
     justify-content: space-between;
@@ -590,68 +589,8 @@ button, input, select, textarea { font-family: inherit; }
 .admin-stock-row img { width: 74px; height: 52px; object-fit: cover; border-radius: 7px; }
 .admin-row-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.45rem; }
 .btn-xs { padding: 0.28rem 0.55rem; font-size: 0.74rem; border-radius: 7px; }
-.btn-ig { background: linear-gradient(135deg, #f59e0b, #ec4899, #8b5cf6); color: #fff; border: none; }
 .btn-danger { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-
-/* Share Studio */
-.share-body { padding: 1.4rem; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.4rem; }
-.platform-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.85rem; }
-.plat-btn {
-    padding: 0.6rem; border-radius: 9px; border: 1px solid var(--border);
-    background: var(--bg); font-weight: 700; cursor: pointer; font-size: 0.85rem;
-}
-.plat-btn.active { background: var(--dark); color: #fff; border-color: var(--dark); }
-.diag-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.75rem 0.9rem;
-    font-size: 0.8rem;
-    margin-bottom: 0.9rem;
-    overflow-wrap: anywhere;
-}
-.share-left, .share-right, .admin-form, .admin-list-wrap, .panel-card, .contact-card, .car-card {
-    min-width: 0;
-}
-.share-btn-row { display: flex; gap: 0.55rem; flex-wrap: wrap; }
-.share-utils-row { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.55rem; }
-.pc-web-guide {
-    margin-top: 0.75rem;
-    padding: 0.8rem 0.95rem;
-    border-radius: 10px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    font-size: 0.82rem;
-}
-.pc-web-guide ol { margin: 0.35rem 0 0; padding-left: 1.15rem; }
-.pc-web-guide li { margin-bottom: 0.25rem; }
-.social-preview-card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--bg);
-}
-.social-preview-head {
-    display: flex; align-items: center; gap: 0.5rem;
-    padding: 0.65rem 0.9rem; background: var(--surface); border-bottom: 1px solid var(--border);
-    font-size: 0.84rem;
-}
-.social-preview-head small { margin-left: auto; color: var(--muted); }
-.ig-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ec4899); }
-.social-preview-img-wrap { position: relative; aspect-ratio: 4 / 3; background: #111; }
-.social-preview-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-.photo-badge {
-    position: absolute; bottom: 0.6rem; right: 0.6rem;
-    background: rgba(0,0,0,0.72); color: #fff; font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 6px;
-}
-.social-preview-caption {
-    padding: 0.85rem;
-    font-size: 0.8rem;
-    white-space: pre-line;
-    margin: 0;
-    max-height: 180px;
-    overflow-y: auto;
-}
+.admin-form, .admin-list-wrap, .panel-card, .contact-card, .car-card { min-width: 0; }
 
 .inline-feedback {
     margin-top: 0.75rem;
@@ -683,7 +622,7 @@ button, input, select, textarea { font-family: inherit; }
     .hero-search { grid-template-columns: 1fr 1fr; }
     .search-submit { grid-column: span 2; }
     .car-grid { grid-template-columns: 1fr 1fr; }
-    .dual-grid, .proof-grid, .contact-grid, .detail-body, .admin-cols, .share-body { grid-template-columns: 1fr; }
+    .dual-grid, .proof-grid, .contact-grid, .detail-body, .admin-cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
     .container { padding: 0 0.9rem; }
@@ -755,11 +694,9 @@ button, input, select, textarea { font-family: inherit; }
     .modal-card { border-radius: 16px; max-height: 92vh; }
     .modal-head { padding: 0.9rem 1rem; flex-wrap: wrap; gap: 0.6rem; }
     .modal-head h3 { font-size: 1.08rem; }
-    .detail-body, .compare-body, .admin-workspace, .share-body { padding: 1rem; gap: 1rem; }
+    .detail-body, .compare-body, .admin-workspace { padding: 1rem; gap: 1rem; }
     .pin-form { flex-direction: column; }
     .admin-stock-row { grid-template-columns: 64px 1fr; gap: 0.6rem; }
     .admin-stock-row img { width: 64px; height: 46px; }
-    .crud-actions .btn, .share-btn-row .btn { width: 100%; }
-    .share-utils-row .btn { flex: 1 1 auto; }
-    .platform-tabs { grid-template-columns: 1fr; }
+    .crud-actions .btn { width: 100%; }
 }
