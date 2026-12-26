@@ -17,7 +17,7 @@
             trans: "Automatic",
             status: "Featured",
             reg: "Reg: 23.12.2027 · 412km Range",
-            desc: "Audi Q4 40 E-Tron RS in metallic gray. 299ps, 460Nm torque, up to 412km range, registered until 23.12.2027. Bank financing available via partner banks.",
+            desc: "Audi Q4 40 E-Tron RS in metallic gray. 299ps, 460Nm torque, up to 412km range, registered until 23.12.2027.",
             photos: ["assets/cars/audi-q4-etron.jpg"],
             igUrl: "https://www.instagram.com/autoplacenzo/p/DhamsqfCOHv/"
         },
@@ -81,7 +81,7 @@
             trans: "Automatic",
             status: "Available",
             reg: "R-Dynamic · Reg 05.2027",
-            desc: "Range Rover Velar 3.0d D300 HSE R-Dynamic, 8-speed automatic, registered until 19.05.2027. Bank financing available via partner banks.",
+            desc: "Range Rover Velar 3.0d D300 HSE R-Dynamic, 8-speed automatic, registered until 19.05.2027.",
             photos: ["assets/cars/range-rover-velar.jpg"],
             igUrl: "https://www.instagram.com/autoplacenzo/p/DgzhSI2iI9H/"
         },
@@ -106,7 +106,6 @@
     const I18N = {
         en: {
             "nav.inventory": "Inventory",
-            "nav.leasing": "Bank Financing",
             "nav.tradein": "Trade-In & Import",
             "nav.social": "Instagram",
             "nav.contact": "Contact",
@@ -114,7 +113,7 @@
             "nav.admin": "Admin CRUD",
             "hero.badge": "AUTO ENZO 2018 LLC · VERIFIED SKOPJE DEALER",
             "hero.title": "Hand-Picked European Vehicles. Ready in Skopje.",
-            "hero.subtitle": "Transparent specs, bank-arranged financing options, and direct Western European imports. Browse live stock or message us instantly.",
+            "hero.subtitle": "Transparent specs, verified mileage, and direct Western European imports. Browse live stock or message us instantly.",
             "hero.searchBtn": "Show Vehicles",
             "filter.make": "Make",
             "filter.fuel": "Fuel",
@@ -125,28 +124,27 @@
             "inv.title": "Available Vehicles",
             "inv.hideSold": "Hide Sold",
             "inv.reset": "Reset",
-            "lease.eyebrow": "BANK FINANCING & LEASING VIA PARTNER BANKS",
-            "lease.title": "Indicative Bank Financing Calculator",
-            "lease.subtitle": "Estimate monthly bank installments below—all auto loans and leasing are arranged exclusively through licensed partner banks.",
-            "lease.price": "Vehicle Price (€)",
-            "lease.down": "Down Payment",
-            "lease.term": "Term",
-            "lease.monthly": "Estimated Bank Monthly Payment",
-            "lease.financed": "Financed Amount",
-            "lease.disclaimer": "Indicative estimate only. Financing and leasing services are provided exclusively by licensed banks, subject to bank approval.",
+            "why.eyebrow": "WHY AUTO ENZOO SKOPJE",
+            "why.title": "Verified Western European Imports",
+            "why.subtitle": "Every vehicle is inspected before arriving in Skopje—with transparent specs, clear registration status, and direct owner support.",
+            "why.b1Title": "Checked Service History & Mileage",
+            "why.b1Desc": "Full inspection and transparent documentation on every car in stock",
+            "why.b2Title": "Custom EU Vehicle Sourcing",
+            "why.b2Desc": "Looking for a specific Audi, BMW, Mercedes, or Porsche? We source directly from Europe",
+            "why.b3Title": "Trade-In Evaluation (Старо за Ново)",
+            "why.b3Desc": "Fast on-site appraisal for your current vehicle toward your next upgrade",
             "trade.eyebrow": "СТАРО ЗА НОВО & EU IMPORTS",
             "trade.title": "Trade-In or Custom Order",
             "trade.subtitle": "Want to trade your current car or import a specific Audi, BMW, Mercedes, or Porsche from Germany? Send us the details.",
             "trade.btn": "Send Request via WhatsApp / Email →",
             "social.eyebrow": "VERIFIED INSTAGRAM · @AUTOPLACENZO",
             "social.title": "Fresh Arrivals Posted Daily on Instagram",
-            "social.subtitle": "Follow 5,280+ buyers on @autoplacenzo for instant walkarounds, fresh arrivals, and partner-bank financing info—synced straight from our Admin Panel.",
+            "social.subtitle": "Follow 5,280+ buyers on @autoplacenzo for instant walkarounds, fresh arrivals, and showroom updates—synced straight from our Admin Panel.",
             "contact.eyebrow": "VISIT OUR SHOWROOM",
             "contact.title": "Auto Plac Enzoo — Skopje"
         },
         mk: {
             "nav.inventory": "Возила",
-            "nav.leasing": "Финансирање",
             "nav.tradein": "Старо за Ново",
             "nav.social": "Instagram",
             "nav.contact": "Контакт",
@@ -154,7 +152,7 @@
             "nav.admin": "Админ CRUD",
             "hero.badge": "АУТО ЕНЗО 2018 ДОО · ПРОВЕРЕН АВТО ПЛАЦ ВО СКОПЈЕ",
             "hero.title": "Одбрани Европски Возила. Спремни во Скопје.",
-            "hero.subtitle": "Транспарентни спецификации, финансирање преку партнерски банки и директен увоз од Западна Европа.",
+            "hero.subtitle": "Транспарентни спецификации, проверена километража и директен увоз од Западна Европа.",
             "hero.searchBtn": "Прикажи Возила",
             "filter.make": "Марка",
             "filter.fuel": "Гориво",
@@ -165,15 +163,15 @@
             "inv.title": "Достапни Возила",
             "inv.hideSold": "Скриј Продадени",
             "inv.reset": "Ресетирај",
-            "lease.eyebrow": "ФИНАНСИРАЊЕ И ЛИЗИНГ ПРЕКУ БАНКА",
-            "lease.title": "Калкулатор за Банкарско Финансирање",
-            "lease.subtitle": "Ориентациона пресметка на рата—сите кредити и лизинг услуги ги одобруваат и спроведуваат исклучиво овластени банки.",
-            "lease.price": "Цена на возило (€)",
-            "lease.down": "Учество",
-            "lease.term": "Рок",
-            "lease.monthly": "Ориентациона месечна рата",
-            "lease.financed": "Износ за финансирање",
-            "lease.disclaimer": "Информативна пресметка. Финансирањето и лизингот се вршат исклучиво преку овластени банки, согласно банкарските услови.",
+            "why.eyebrow": "ЗОШТО АУТО ЕНЗО СКОПЈЕ",
+            "why.title": "Проверен Увоз од Западна Европа",
+            "why.subtitle": "Секое возило е прегледано пред да пристигне во Скопје—со јасни спецификации, регистрација и поддршка.",
+            "why.b1Title": "Проверена Сервисна Историја и Километража",
+            "why.b1Desc": "Целосна проверка и уредна документација за секое возило на плац",
+            "why.b2Title": "Нарачка на Возила по Желба од ЕУ",
+            "why.b2Desc": "Барате конкретен Audi, BMW, Mercedes или Porsche? Увезуваме директно од Европа",
+            "why.b3Title": "Проценка Старо за Ново",
+            "why.b3Desc": "Брза проценка на вашето постоечко возило за замена со поново",
             "trade.eyebrow": "СТАРО ЗА НОВО & УВОЗ ОД ЕУ",
             "trade.title": "Замена или Порачка по Желба",
             "trade.subtitle": "Сакате замена старо за ново или увоз на конкретен Audi, BMW, Mercedes или Porsche од Германија?",
@@ -186,7 +184,6 @@
         },
         sq: {
             "nav.inventory": "Automjetet",
-            "nav.leasing": "Financim Bankar",
             "nav.tradein": "Ndërrim & Import",
             "nav.social": "Instagram",
             "nav.contact": "Kontakt",
@@ -194,7 +191,7 @@
             "nav.admin": "Admin CRUD",
             "hero.badge": "AUTO ENZO 2018 LLC · TREGËTAR I VERIFIKUAR NË SHKUP",
             "hero.title": "Automjete Evropiane të Përzgjedhura. Gati në Shkup.",
-            "hero.subtitle": "Specifika transparente, financim përmes bankave partnere dhe import direkt nga Evropa Perëndimore.",
+            "hero.subtitle": "Specifika transparente, kilometrazh i verifikuar dhe import direkt nga Evropa Perëndimore.",
             "hero.searchBtn": "Shfaq Automjetet",
             "filter.make": "Marka",
             "filter.fuel": "Karburanti",
@@ -205,15 +202,15 @@
             "inv.title": "Automjete të Disponueshme",
             "inv.hideSold": "Fshih të Shiturat",
             "inv.reset": "Rivendos",
-            "lease.eyebrow": "FINANCIM DHE LIZING PËRMES BANKËS",
-            "lease.title": "Kalkulator Indikativ i Këstit Bankar",
-            "lease.subtitle": "Vlerësoni këstin mujor—të gjitha kreditë dhe lizingu realizohen ekskluzivisht përmes bankave partnere të licencuara.",
-            "lease.price": "Çmimi i automjetit (€)",
-            "lease.down": "Parapagimi",
-            "lease.term": "Afati",
-            "lease.monthly": "Kësti mujor indikativ (bankë)",
-            "lease.financed": "Shuma e financuar",
-            "lease.disclaimer": "Vlerësim orientues. Financimi dhe lizingu ofrohen ekskluzivisht nga banka të licencuara, pas aprovimit bankar.",
+            "why.eyebrow": "PSE AUTO ENZOO SHKUP",
+            "why.title": "Import i Verifikuar nga Evropa Perëndimore",
+            "why.subtitle": "Çdo automjet kontrollohet para se të vijë në Shkup—me specifika të qarta, regjistrim dhe mbështetje direkte.",
+            "why.b1Title": "Histori Servisi & Kilometrazh i Kontrolluar",
+            "why.b1Desc": "Inspektim i plotë dhe dokumentacion i rregullt për çdo automjet në stok",
+            "why.b2Title": "Porosi Direkte nga BE",
+            "why.b2Desc": "Kërkoni një Audi, BMW, Mercedes ose Porsche specifik? E sjellim direkt nga Evropa",
+            "why.b3Title": "Vlerësim për Ndërrim",
+            "why.b3Desc": "Vlerësim i shpejtë për veturën tuaj aktuale drejt një modeli më të ri",
             "trade.eyebrow": "NDËRRIM & IMPORT NGA BE",
             "trade.title": "Ndërrim ose Porosi e Personalizuar",
             "trade.subtitle": "Dëshironi ndërrim me veturën tuaj aktuale ose import të posaçëm nga Gjermania? Na shkruani.",
@@ -233,9 +230,7 @@
         adminUnlocked: sessionStorage.getItem("enzo_admin_ok") === "1",
         uploadedPhotos: [],
         shareCarId: null,
-        sharePlatform: "instagram",
-        downPct: 25,
-        months: 48
+        sharePlatform: "instagram"
     };
 
     const $ = (s, r = document) => r.querySelector(s);
@@ -268,15 +263,6 @@
         } catch {
             toast("Storage full—try fewer or smaller photos.");
         }
-    }
-
-    function calcMonthly(priceEur) {
-        if (!priceEur || priceEur <= 0) return 0;
-        const principal = priceEur * (1 - state.downPct / 100);
-        const monthlyRate = 0.059 / 12;
-        const n = state.months;
-        const payment = (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -n));
-        return Math.round(payment);
     }
 
     function formatEur(n) {
@@ -333,7 +319,6 @@
 
         grid.innerHTML = cars.map((c) => {
             const img = (c.photos && c.photos[0]) || "assets/cars/audi-q4-etron.jpg";
-            const monthly = calcMonthly(c.price);
             const compared = state.compareIds.includes(c.id);
             return `
                 <article class="car-card">
@@ -352,7 +337,7 @@
                         </div>
                         <div class="car-pricing">
                             <span class="price-eur">${formatEur(c.price)}</span>
-                            <span class="price-lease">${monthly ? `~€${monthly}/mo (bank est.)` : "Bank Financing"}</span>
+                            <span class="price-lease">${c.reg || "Skopje Stock"}</span>
                         </div>
                         <div class="car-actions">
                             <button type="button" class="btn btn-primary btn-sm view-car-btn" data-id="${c.id}">View Details</button>
@@ -371,7 +356,6 @@
     function openCarDetail(id) {
         const c = state.cars.find((x) => x.id === id);
         if (!c) return;
-        const monthly = calcMonthly(c.price);
         $("#detailBadge").textContent = `${c.status.toUpperCase()} · ${c.reg || "SKOPJE STOCK"}`;
         $("#detailTitle").textContent = `${c.make} ${c.model} (${c.year})`;
         $("#detailBody").innerHTML = `
@@ -380,8 +364,7 @@
                 ${(c.photos && c.photos.length > 1) ? `<div class="upload-thumbs">${c.photos.map((p) => `<img src="${p}" alt="thumb">`).join("")}</div>` : ""}
             </div>
             <div>
-                <div style="font-size:1.75rem;font-weight:800;color:var(--accent-dark);">${formatEur(c.price)}</div>
-                <div style="font-size:0.9rem;color:var(--muted);margin-bottom:0.8rem;">${monthly ? `Indicative Bank Financing: ~€${monthly}/mo (${state.downPct}% down, ${state.months} mo · via partner bank)` : "Bank Financing Available via Partner Banks"}</div>
+                <div style="font-size:1.75rem;font-weight:800;color:var(--accent-dark);margin-bottom:0.65rem;">${formatEur(c.price)}</div>
                 <p style="font-size:0.92rem;margin:0 0 1rem;">${c.desc || ""}</p>
                 <table class="spec-table">
                     <tr><td>Year</td><td>${c.year}</td></tr>
@@ -427,7 +410,6 @@
         }
         const rows = [
             ["Price", (c) => formatEur(c.price)],
-            ["Est. Bank Rate", (c) => calcMonthly(c.price) ? `~€${calcMonthly(c.price)}/mo` : "On Request"],
             ["Year", (c) => c.year],
             ["Mileage", (c) => `${Number(c.mileage || 0).toLocaleString("en-US")} km`],
             ["Fuel & Power", (c) => `${c.fuel} · ${c.power}`],
@@ -604,7 +586,6 @@
             `🛣️ ${Number(car.mileage || 0).toLocaleString("en-US")} km`,
             car.reg ? `📋 ${car.reg}` : "",
             priceLine,
-            `🏦 МОЖНОСТ ЗА ФИНАНСИРАЊЕ ПРЕКУ БАНКА (според услови на банка)`,
             ``,
             car.desc ? `${car.desc}\n` : "",
             `📞 078-272-720 · 071-324-294`,
@@ -818,7 +799,7 @@
         feedback.hidden = false;
     }
 
-    /* Language & Leasing Calc */
+    /* Language */
     function applyLang(lang) {
         if (!I18N[lang]) lang = "en";
         state.lang = lang;
@@ -832,23 +813,11 @@
         populateMakeSelects();
     }
 
-    function updateLeaseCalc() {
-        const price = Number($("#calcPrice").value || 0);
-        state.downPct = Number($("#calcDown").value);
-        state.months = Number($("#calcMonths").value);
-        $("#calcDownLabel").textContent = `${state.downPct}%`;
-        $("#calcMonthsLabel").textContent = `${state.months} mo`;
-        const financed = Math.round(price * (1 - state.downPct / 100));
-        $("#calcFinancedOut").textContent = formatEur(financed);
-        $("#calcMonthlyOut").textContent = price > 0 ? `€${calcMonthly(price)} / mo` : "—";
-        renderInventory();
-    }
-
     document.addEventListener("DOMContentLoaded", () => {
         state.cars = loadCars();
         populateMakeSelects();
         applyLang(state.lang);
-        updateLeaseCalc();
+        renderInventory();
 
         /* Language */
         $$(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
@@ -891,9 +860,7 @@
             renderInventory();
         });
 
-        /* Leasing Calc & Trade-In */
-        ["#calcPrice", "#calcDown", "#calcMonths"].forEach((sel) => $(sel).addEventListener("input", updateLeaseCalc));
-
+        /* Trade-In */
         $("#tradeInForm").addEventListener("submit", (e) => {
             e.preventDefault();
             const fb = $("#tradeFeedback");
